@@ -6,15 +6,11 @@ import SectionCta from "../../components/ui/SectionCta";
 import Eyebrow from "../../components/ui/Eyebrow";
 import Button from "../../components/ui/Button";
 import ArrowIcon from "../../components/ui/ArrowIcon";
-import { getTeam, getSiteContent } from "../../backend/data";
+import { getSiteContent } from "../../backend/data";
 
 /* Fully static: read the backend only on admin save (via /api/revalidate),
    never on a timer. Falls back to built-in defaults on outage. */
 export const revalidate = false;
-
-/** Two-letter initials from a full name (avatar fallback). */
-const initialsOf = (name = "") =>
-  name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
 /* ── Stats ───────────────────────────────────────────────────── */
 const STATS = [
@@ -65,7 +61,7 @@ const SERVICES = [
 
 /* ── Page ─────────────────────────────────────────────────────── */
 export default async function AboutPage() {
-  const [team, content] = await Promise.all([getTeam(), getSiteContent()]);
+  const content = await getSiteContent();
 
   return (
     <div className="overflow-hidden">
@@ -153,52 +149,6 @@ export default async function AboutPage() {
                 {content.vision}
               </p>
             </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* ── Our Team ── */}
-      <section className="bg-warm px-4 py-[70px] text-ink sm:px-6 lg:py-24 border-t border-line">
-        <Container>
-          <div className="mb-12 max-w-[620px]">
-            <Eyebrow onLight>Our people, our strength</Eyebrow>
-            <h2 className="m-0 text-[26px] font-black leading-[1.06] text-ink sm:text-[34px] lg:text-[40px]">
-              Meet the Team
-            </h2>
-            <p className="mt-4 text-[14px] leading-[1.7] text-muted">
-              Meet the team that drives Imvunwa&apos;s success and commitment to quality.
-            </p>
-          </div>
-
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((member) => (
-              <div
-                key={member.id || member.name}
-                className="group flex flex-col items-center rounded-2xl border border-line bg-white p-7 text-center shadow-card transition-all hover:border-signal/50 hover:shadow-industrial"
-              >
-                {/* Avatar */}
-                {member.image_url ? (
-                  <div className="relative h-24 w-24 overflow-hidden rounded-full ring-2 ring-signal/30">
-                    <Image
-                      src={member.image_url}
-                      alt={member.name}
-                      fill
-                      quality={80}
-                      sizes="96px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                ) : (
-                  <div className="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-signal to-signal-hover text-[26px] font-black text-ink ring-2 ring-signal/30">
-                    {initialsOf(member.name)}
-                  </div>
-                )}
-
-                <h3 className="mt-5 text-[15px] font-extrabold leading-snug text-ink">{member.name}</h3>
-                <div className="mx-auto mt-3 h-[3px] w-8 rounded-full bg-signal" />
-                <p className="mt-3 text-[12px] font-semibold leading-[1.5] text-muted">{member.role}</p>
-              </div>
-            ))}
           </div>
         </Container>
       </section>
