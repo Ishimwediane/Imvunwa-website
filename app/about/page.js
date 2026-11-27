@@ -6,18 +6,20 @@ import SectionCta from "../../components/ui/SectionCta";
 import Eyebrow from "../../components/ui/Eyebrow";
 import Button from "../../components/ui/Button";
 import ArrowIcon from "../../components/ui/ArrowIcon";
-import { getSiteContent } from "../../backend/data";
-
-/* Fully static: read the backend only on admin save (via /api/revalidate),
-   never on a timer. Falls back to built-in defaults on outage. */
-export const revalidate = false;
+import { SITE_CONTENT_DEFAULT as content } from "../../backend/defaults";
 
 /* ── Stats ───────────────────────────────────────────────────── */
 const STATS = [
-  { value: "10+",  label: "Years of Experience" },
-  { value: "200+", label: "Projects Delivered" },
+  { value: "2023", label: "Established" },
+  { value: "8",    label: "Years of Combined Team Experience" },
   { value: "7",    label: "Core Services" },
-  { value: "100%", label: "Client Satisfaction" },
+];
+
+/* ── Values (from the original Imvunwa website) ─────────────── */
+const VALUES = [
+  { title: "Innovation", text: "We continuously seek new and creative solutions to meet our clients' needs." },
+  { title: "Integrity",  text: "We conduct our business with honesty and transparency." },
+  { title: "Excellence", text: "We strive for excellence in every project we undertake." },
 ];
 
 /* ── Why choose us ───────────────────────────────────────────── */
@@ -60,8 +62,7 @@ const SERVICES = [
 ];
 
 /* ── Page ─────────────────────────────────────────────────────── */
-export default async function AboutPage() {
-  const content = await getSiteContent();
+export default function AboutPage() {
 
   return (
     <div className="overflow-hidden">
@@ -110,7 +111,7 @@ export default async function AboutPage() {
       {/* ── Stats bar ── */}
       <section className="bg-panel px-4 py-14 sm:px-6 border-t border-line">
         <Container>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-3 gap-4">
             {STATS.map((s) => (
               <div key={s.label} className="text-center">
                 <p className="text-[32px] font-black leading-none text-signal-ink sm:text-[40px]">{s.value}</p>
@@ -144,10 +145,14 @@ export default async function AboutPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
               </span>
-              <h3 className="mt-5 text-[20px] font-black text-ink">Our Vision</h3>
-              <p className="mt-3 text-[14px] leading-[1.8] text-muted">
-                {content.vision}
-              </p>
+              <h3 className="mt-5 text-[20px] font-black text-ink">Our Values</h3>
+              <ul className="mt-3 grid gap-3">
+                {VALUES.map((v) => (
+                  <li key={v.title} className="text-[14px] leading-[1.7] text-muted">
+                    <strong className="font-extrabold text-ink">{v.title}.</strong> {v.text}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Container>

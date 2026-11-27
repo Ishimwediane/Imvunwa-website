@@ -1,6 +1,6 @@
 import "./globals.css";
 import SiteFrame from "../components/SiteFrame";
-import { getSiteContent } from "../backend/data";
+import { SITE_CONTENT_DEFAULT as content } from "../backend/defaults";
 
 export const metadata = {
   title: "Imvunwa Business Group Ltd",
@@ -8,9 +8,7 @@ export const metadata = {
     "Industrial manufacturing, machine repair, welding, product design, electrical, plumbing, and finishing services in Kigali, Rwanda."
 };
 
-export default async function RootLayout({ children }) {
-  // Site-wide text (footer contact/description) — DB with defaults fallback.
-  const content = await getSiteContent();
+export default function RootLayout({ children }) {
 
   return (
     <html lang="en">

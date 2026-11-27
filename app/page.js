@@ -3,14 +3,9 @@ import Image from "next/image";
 import Container from "../components/ui/Container";
 import Eyebrow from "../components/ui/Eyebrow";
 import ServiceCard from "../components/ui/ServiceCard";
-import TestimonialCard from "../components/ui/TestimonialCard";
 import ArrowIcon from "../components/ui/ArrowIcon";
-import { getTestimonials, getSiteContent } from "../backend/data";
+import { SITE_CONTENT_DEFAULT as content } from "../backend/defaults";
 
-/* Fully static: the backend is read only when the admin saves a change
-   (which pings /api/revalidate) — never on a timer or per request. Falls
-   back to built-in defaults whenever the backend is unreachable. */
-export const revalidate = false;
 
 /* ── Services data ───────────────────────────────────────────── */
 const SERVICES = [
@@ -82,25 +77,25 @@ const SERVICES = [
 
 /* ── Portfolio data ───────────────────────────────────────────── */
 const PORTFOLIO_ITEMS = [
-  { src: "/image/manifa.jpg",        alt: "Machine manufacturing",     tag: "Manufacturing",  title: "Custom Industrial Machine",     desc: "Precision-built industrial equipment for local manufacturing plants." },
-  { src: "/image/repaire.jpg",       alt: "Machine repair",            tag: "Repair",         title: "Heavy Equipment Overhaul",       desc: "Full diagnostics and restoration of production-critical machinery." },
-  { src: "/image/welding1.png",      alt: "Welding project",           tag: "Welding",        title: "Structural Steel Fabrication",   desc: "Custom welded steel frameworks for industrial and commercial builds." },
-  { src: "/image/electricity.jpg",   alt: "Electrical installation",   tag: "Electrical",     title: "Industrial Electrical System",   desc: "Complete wiring and electrical fit-out for manufacturing facilities." },
-  { src: "/image/painting.jpg",      alt: "Painting project",          tag: "Painting",       title: "Anti-Corrosion Coating",         desc: "Industrial-grade protective coating for long-lasting metal surfaces." },
-  { src: "/image/plumb.jpg",         alt: "Plumbing network",          tag: "Plumbing",       title: "Commercial Plumbing Network",    desc: "Full plumbing infrastructure for industrial and commercial buildings." },
-  { src: "/image/repairement.jpg",   alt: "Machine repairement",       tag: "Repair",         title: "Precision Machine Restoration",  desc: "Component-level repair and calibration of complex industrial equipment." },
-  { src: "/image/paint.jpg",         alt: "Paint finish project",      tag: "Painting",       title: "Industrial Paint Finish",        desc: "High-durability surface coating for steel structures and equipment." },
-  { src: "/image/plumbling.jpg",     alt: "Plumbing installation",     tag: "Plumbing",       title: "Industrial Piping System",       desc: "Heavy-duty pipe installation for factories and production facilities." },
-  { src: "/image/design.jpg",        alt: "Product design",            tag: "Design",         title: "Product Design & Prototyping",  desc: "Engineering drawings and prototype fabrication for custom products." },
-  { src: "/image/mman.png",          alt: "Manufacturing process",     tag: "Manufacturing",  title: "Production Line Equipment",      desc: "End-to-end fabrication of machinery for production line integration." },
-  { src: "/image/manufacturing.jpg", alt: "Manufacturing facility",    tag: "Manufacturing",  title: "Factory Setup & Installation",  desc: "Turnkey manufacturing setup including installation and commissioning." },
+  { src: "/image/portfolio/chicken-plucker.jpg", alt: "Chicken processing machine", tag: "Manufacturing", title: "Chicken Processing Machine", desc: "Removes feathers from poultry after slaughter, preparing the chicken for cooking." },
+  { src: "/image/portfolio/door-1.jpg", alt: "Metal gate door", tag: "Welding", title: "Gate Doors", desc: "Enhance security, control access, and provide privacy while adding aesthetic value." },
+  { src: "/image/portfolio/posho-mill.jpg", alt: "Posho mill", tag: "Manufacturing", title: "Posho Mill", desc: "Grinds maize (corn) into flour or meal." },
+  { src: "/image/portfolio/roof-truss-2.jpg", alt: "Steel roof truss", tag: "Welding", title: "Roof Trusses", desc: "Metal roof trusses and gutters for housing projects." },
+  { src: "/image/portfolio/tv-stand.jpg", alt: "TV stand", tag: "Furniture", title: "TV Stand", desc: "Sturdy support for your TV with storage for media devices and decor." },
+  { src: "/image/portfolio/pig-feeder.jpg", alt: "Pig feeder", tag: "Manufacturing", title: "Pig Feeder", desc: "Provides food to pigs in an efficient, hygienic, and controlled manner." },
+  { src: "/image/portfolio/wardrobe-organizer.jpg", alt: "Wardrobe organizer", tag: "Furniture", title: "Wardrobe Organizer", desc: "Organize your clothes and accessories efficiently." },
+  { src: "/image/portfolio/school-desk-3.jpg", alt: "School desk", tag: "Schools", title: "School Furniture", desc: "Metal desks and furniture for schools." },
+  { src: "/image/portfolio/cassava-leaf-grinder.jpg", alt: "Cassava leaf grinder", tag: "Manufacturing", title: "Cassava Leaf Grinder", desc: "A machine that grinds cassava leaves." },
+  { src: "/image/portfolio/handrails-1.jpg", alt: "Handrails", tag: "Welding", title: "Gates, Fences & Handrails", desc: "Metal gates, fences, and handrails for homes and buildings." },
+  { src: "/image/portfolio/electric-stove.jpg", alt: "Electric stove", tag: "Manufacturing", title: "Electric Stove with Semi-Furnace", desc: "A kitchen appliance that uses electricity to heat and cook food." },
+  { src: "/image/portfolio/market-3.jpg", alt: "Shelving unit", tag: "Markets", title: "Market Equipment", desc: "Metal shelving and stands for markets and shops." },
 ];
 
 /* ── Hero stats ──────────────────────────────────────────────── */
 const STATS = [
-  { value: "10+",  label: "Years Exp." },
-  { value: "200+", label: "Projects" },
-  { value: "100%", label: "Satisfaction" },
+  { value: "2023",  label: "Established" },
+  { value: "8 Yrs", label: "Team Experience" },
+  { value: "7",     label: "Services" },
 ];
 
 /* ── PortfolioCard ────────────────────────────────────────────── */
@@ -154,8 +149,7 @@ function HeroTitle({ text }) {
 }
 
 /* ── Page ─────────────────────────────────────────────────────── */
-export default async function Home() {
-  const [testimonials, content] = await Promise.all([getTestimonials(), getSiteContent()]);
+export default function Home() {
 
   return (
     <div className="overflow-hidden">
@@ -281,44 +275,6 @@ export default async function Home() {
         </Container>
       </section>
 
-      {/* ── Testimonials Section ── */}
-      <section className="relative overflow-hidden py-[90px]">
-        {/* Parallax-style optimized background image */}
-        <Image
-          src="/image/testimoni.jpg"
-          alt="Testimonials background"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center brightness-[0.28]"
-        />
-
-        <div className="relative z-10 mx-auto max-w-shell px-4 sm:px-6">
-          <div className="mb-14 text-center">
-            <Eyebrow>Client Voices</Eyebrow>
-            <h2 className="text-[28px] font-black leading-[1.06] text-white sm:text-[36px]">What Our Clients Say</h2>
-            <p className="mx-auto mt-3 max-w-[500px] text-[14px] leading-[1.7] text-white/55">
-              Real results, real clients — here&apos;s what they experienced working with Imvunwa.
-            </p>
-          </div>
-
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <TestimonialCard
-                key={t.id || t.author}
-                image={t.image_url}
-                imageAlt={`${t.author} — ${t.badge}`}
-                badge={t.badge}
-                quote={t.quote}
-                author={t.author}
-                role={t.role}
-                initial={t.author?.charAt(0) || ""}
-                animClass={`animate-float-${(i % 3) + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
 
     </div>
   );

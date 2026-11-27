@@ -20,21 +20,21 @@ export const SITE_CONTENT_DEFAULT = {
   address: "Rwanda, Kigali, Kimironko",
   hours: "Mon–Sat, 11:00–23:00",
   about_story:
-    "Imvunwa Business Group Ltd is a leading metal fabrication, painting, repair, and restoration company, dedicated to delivering exceptional services to our clients. We specialise in transforming spaces through industrial services and product manufacturing, with a constant emphasis on precision engineering and quality finishes.",
+    "Imvunwa Business Group Ltd. was established in 2023. It remains a beacon of innovation and excellence in the manufacturing industry. With a collective experience of eight (8) years among our team members, we bring a diverse range of expertise and insights to every project we undertake.",
   mission:
-    "To transform spaces and empower businesses across Rwanda through high-quality metal fabrication, manufacturing, repair, and finishing — delivered with precision engineering and dependable craftsmanship.",
+    "To provide innovative solutions that meet the evolving needs of our clients, and to build long-term relationships based on trust, reliability, and exceptional customer service — staying at the forefront of industry trends so our clients receive the best possible solutions for their projects.",
   vision:
     "To be Rwanda's most trusted one stop shop for industrial services and product manufacturing — the first name businesses and homeowners think of when they want to transform their space.",
 };
 
 export const SERVICES_DEFAULT = [
   { id: "s1", name: "Manufacturing of Machines", description: "Design and production of high-quality machines tailored to meet specific industrial needs.", image_url: "/image/manufacturing.jpg" },
-  { id: "s2", name: "Machine Repairment", description: "Comprehensive repair services for a wide range of machinery, with prompt diagnosis and effective solutions.", image_url: "/image/repairement.jpg" },
-  { id: "s3", name: "Welding Services", description: "Top-tier welding services for both structural and custom projects, delivered with precision and safety.", image_url: "/image/welding1.png" },
-  { id: "s4", name: "Painting Services", description: "Top-quality painting finishes for homes and businesses, with protective surface coating that lasts.", image_url: "/image/paint.jpg" },
-  { id: "s5", name: "Electricity Installation and Repair", description: "Professional electrical services including installation, repair, and maintenance by certified electricians.", image_url: "/image/electricity.jpg" },
+  { id: "s2", name: "Machine Repairment", description: "Expert repair services for various industrial machines, with quick diagnosis and reliable repairs.", image_url: "/image/repairement.jpg" },
+  { id: "s3", name: "Welding Services", description: "Professional welding and metal fabrication for industrial and commercial needs — durable, high-quality welds.", image_url: "/image/welding1.png" },
+  { id: "s4", name: "Painting Services", description: "Top-quality painting for homes and businesses that makes your space look great and protects surfaces from damage.", image_url: "/image/paint.jpg" },
+  { id: "s5", name: "Electricity Installation and Repair", description: "Electricity installation, repair, and maintenance that keeps your electrical systems safe and reliable.", image_url: "/image/electricity.jpg" },
   { id: "s6", name: "Plumbing Services", description: "Installations, repairs, and maintenance of water systems for residential and commercial spaces.", image_url: "/image/plumb.jpg" },
-  { id: "s7", name: "Product Design", description: "Innovative product design services developed collaboratively using cutting-edge technology.", image_url: "/image/product1.jpg" },
+  { id: "s7", name: "Product Design", description: "Turning your ideas into functional, good-looking products — from sketches to prototypes.", image_url: "/image/product1.jpg" },
 ];
 
 export const TEAM_DEFAULT = [

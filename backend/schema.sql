@@ -148,12 +148,12 @@ insert into site_content (key, value) values
 -- Services
 insert into services (name, description, image_url, sort_order) values
   ('Manufacturing of Machines',          'Design and production of high-quality machines tailored to meet specific industrial needs.',        '/image/manufacturing.jpg', 1),
-  ('Machine Repairment',                 'Comprehensive repair services for a wide range of machinery, with prompt diagnosis and effective solutions.', '/image/repairement.jpg', 2),
-  ('Welding Services',                   'Top-tier welding services for both structural and custom projects, delivered with precision and safety.', '/image/welding1.png', 3),
-  ('Painting Services',                  'Top-quality painting finishes for homes and businesses, with protective surface coating that lasts.', '/image/paint.jpg', 4),
-  ('Electricity Installation and Repair','Professional electrical services including installation, repair, and maintenance by certified electricians.', '/image/electricity.jpg', 5),
+  ('Machine Repairment',                 'Expert repair services for various industrial machines, with quick diagnosis and reliable repairs.', '/image/repairement.jpg', 2),
+  ('Welding Services',                   'Professional welding and metal fabrication for industrial and commercial needs — durable, high-quality welds.', '/image/welding1.png', 3),
+  ('Painting Services',                  'Top-quality painting for homes and businesses that makes your space look great and protects surfaces from damage.', '/image/paint.jpg', 4),
+  ('Electricity Installation and Repair','Electricity installation, repair, and maintenance that keeps your electrical systems safe and reliable.', '/image/electricity.jpg', 5),
   ('Plumbing Services',                  'Installations, repairs, and maintenance of water systems for residential and commercial spaces.', '/image/plumb.jpg', 6),
-  ('Product Design',                     'Innovative product design services developed collaboratively using cutting-edge technology.', '/image/product1.jpg', 7);
+  ('Product Design',                     'Turning your ideas into functional, good-looking products — from sketches to prototypes.', '/image/product1.jpg', 7);
 
 -- Team
 insert into team_members (name, role, image_url, sort_order) values
@@ -168,59 +168,94 @@ insert into testimonials (author, role, badge, quote, image_url, sort_order) val
   ('Emmanuel Habimana', 'Construction Contractor, Kigali', 'Welding Services', 'The welding work on our steel structure was absolutely flawless. Clean welds, precise measurements, and they finished two days ahead of schedule. I would not trust anyone else for structural work.', '/image/welding1.png', 2),
   ('Vestine Iradukunda', 'Hotel Manager, Rubavu', 'Painting Services', 'The painting finish on our hotel facility is simply stunning. Very durable, applied with great care and attention to detail. Our guests always compliment how well-maintained the building looks.', '/image/painting.jpg', 3);
 
--- Project categories
+-- Project categories (real portfolio — mirrors data/portfolioData.js)
 insert into project_categories (name, slug, sort_order) values
-  ('Welding Services',                    'welding',       1),
-  ('Manufacturing of Machines',           'manufacturing', 2),
-  ('Machine Repairment',                  'repair',        3),
-  ('Painting Services',                   'painting',      4),
-  ('Electricity Installation and Repair', 'electrical',    5),
-  ('Plumbing Services',                   'plumbing',      6),
-  ('Product Design',                      'design',        7);
+  ('Welding & Metal Fabrication', 'welding', 1),
+  ('Manufacturing of Machines', 'manufacturing', 2),
+  ('Machine Repairment', 'repair', 3),
+  ('Painting Services', 'painting', 4),
+  ('Electricity Installation and Repair', 'electrical', 5),
+  ('Plumbing Services', 'plumbing', 6),
+  ('Product Design', 'design', 7);
 
 -- Project subcategories
 insert into project_subcategories (category_id, name, sort_order)
-select id, s.name, s.ord from project_categories c
+select c.id, s.name, s.ord from project_categories c
 join (values
-  ('welding','Doors & Gates',1),('welding','Roofing Frames',2),('welding','Structural Frames',3),
-  ('manufacturing','Industrial Machines',1),('manufacturing','Product Fabrication',2),
-  ('repair','Heavy Equipment',1),('repair','Precision Repair',2),
-  ('painting','Anti-Corrosion Coating',1),('painting','Decorative Finishes',2),
-  ('electrical','Industrial Wiring',1),
-  ('plumbing','Industrial Piping',1),
-  ('design','Design & Prototyping',1)
+  ('welding','Doors & Windows',1),
+  ('welding','Gutters & Roof Trusses',2),
+  ('welding','Gates, Fences & Handrails',3),
+  ('welding','Living Room & Dining Furniture',4),
+  ('welding','Storage Furniture',5),
+  ('welding','Bedroom Furniture',6),
+  ('welding','School Furniture',7),
+  ('welding','Market Equipment',8),
+  ('manufacturing','Machines',1),
+  ('manufacturing','In the Workshop',2),
+  ('repair','Machine Repair',1),
+  ('painting','Painting',1),
+  ('electrical','Electrical Work',1),
+  ('plumbing','Plumbing Work',1),
+  ('design','Designed Products',1)
 ) as s(slug,name,ord) on c.slug = s.slug;
 
--- Project images (a starter set per subcategory — add more in the dashboard)
+-- Project images
 insert into project_images (subcategory_id, image_url, caption, sort_order)
 select sc.id, img.url, img.caption, img.ord
 from project_subcategories sc
 join project_categories c on c.id = sc.category_id
 join (values
-  ('welding','Doors & Gates','/image/project1.jpg','Steel security door — custom fabrication',1),
-  ('welding','Doors & Gates','/image/project2.jpg','Ornamental gate — decorative metalwork',2),
-  ('welding','Doors & Gates','/image/project4.jpg','Sliding compound gate — commercial property',3),
-  ('welding','Roofing Frames','/image/project5.jpg','Steel roof truss — industrial building',1),
-  ('welding','Roofing Frames','/image/welding1.png','Industrial roofing frame — structural welding',2),
-  ('welding','Structural Frames','/image/execution.jpg','Building steel frame — structural assembly',1),
-  ('welding','Structural Frames','/image/manufacturing.jpg','Steel structure assembly — industrial site',2),
-  ('manufacturing','Industrial Machines','/image/manifa.jpg','Custom production machine — local factory',1),
-  ('manufacturing','Industrial Machines','/image/mman.png','Production line equipment — full assembly',2),
-  ('manufacturing','Product Fabrication','/image/product1.jpg','Custom fabricated industrial component',1),
-  ('manufacturing','Product Fabrication','/image/ppic (1).jpg','Fabricated metal product — precision parts',2),
-  ('repair','Heavy Equipment','/image/repaire.jpg','Heavy equipment overhaul — full restoration',1),
-  ('repair','Heavy Equipment','/image/repairement.jpg','Machine component restoration & calibration',2),
-  ('repair','Precision Repair','/image/pic1.jpg','Precision part repair — industrial equipment',1),
-  ('painting','Anti-Corrosion Coating','/image/painting.jpg','Anti-corrosion surface coat — industrial facility',1),
-  ('painting','Anti-Corrosion Coating','/image/paint.jpg','Industrial paint application — protective finish',2),
-  ('painting','Decorative Finishes','/image/abou.jpg','Decorative interior finish — commercial space',1),
-  ('electrical','Industrial Wiring','/image/electricity.jpg','Industrial electrical system — full installation',1),
-  ('electrical','Industrial Wiring','/image/light bulb.jpeg','Lighting installation — commercial facility',2),
-  ('plumbing','Industrial Piping','/image/plumb.jpg','Commercial plumbing network — full installation',1),
-  ('plumbing','Industrial Piping','/image/plumbling.jpg','Industrial piping system — factory infrastructure',2),
-  ('design','Design & Prototyping','/image/design.jpg','Product engineering design — industrial application',1),
-  ('design','Design & Prototyping','/image/product.jpg','Prototype fabrication — pre-production model',2),
-  ('design','Design & Prototyping','/image/product2.jpeg','Custom product design — finished prototype',3)
+  ('welding','Doors & Windows','/image/portfolio/door-1.jpg','Metal gate door',1),
+  ('welding','Doors & Windows','/image/portfolio/door-2.png','Metal door',2),
+  ('welding','Doors & Windows','/image/portfolio/door-3.jpg','Metal door',3),
+  ('welding','Doors & Windows','/image/portfolio/door-4.jpg','Metal door',4),
+  ('welding','Doors & Windows','/image/portfolio/window-1.webp','Metal window',5),
+  ('welding','Doors & Windows','/image/portfolio/window-2.webp','Metal window',6),
+  ('welding','Gutters & Roof Trusses','/image/portfolio/roof-truss-1.jpg','Roof truss',1),
+  ('welding','Gutters & Roof Trusses','/image/portfolio/roof-truss-2.jpg','Steel roof truss',2),
+  ('welding','Gutters & Roof Trusses','/image/portfolio/roof-truss-3.webp','Roof truss',3),
+  ('welding','Gutters & Roof Trusses','/image/portfolio/gutter-1.jpg','Gutter',4),
+  ('welding','Gates, Fences & Handrails','/image/portfolio/fence-1.jpg','Metal fence',1),
+  ('welding','Gates, Fences & Handrails','/image/portfolio/fence-2.jpg','Metal fence',2),
+  ('welding','Gates, Fences & Handrails','/image/portfolio/gate-1.jpg','Gate',3),
+  ('welding','Gates, Fences & Handrails','/image/portfolio/gate-2.jpg','Gate',4),
+  ('welding','Gates, Fences & Handrails','/image/portfolio/handrails-1.jpg','Handrails',5),
+  ('welding','Living Room & Dining Furniture','/image/portfolio/planter-stand.jpg','Modern planter stand — for indoor plant displays',1),
+  ('welding','Living Room & Dining Furniture','/image/portfolio/chair.jpg','Metal-frame table',2),
+  ('welding','Living Room & Dining Furniture','/image/portfolio/wall-shelf.jpg','Wall shelf — a storage unit mounted on a wall',3),
+  ('welding','Living Room & Dining Furniture','/image/portfolio/table.jpg','Table — salon furniture',4),
+  ('welding','Storage Furniture','/image/portfolio/tv-stand.jpg','TV stand — sturdy support with storage for media devices and decor',1),
+  ('welding','Storage Furniture','/image/portfolio/dish-rack-1.jpg','Kitchen shelf rack',2),
+  ('welding','Storage Furniture','/image/portfolio/shoe-rack.webp','Shoe rack',3),
+  ('welding','Storage Furniture','/image/portfolio/storage-1.jpg','Shoe rack',4),
+  ('welding','Storage Furniture','/image/portfolio/dish-rack-2.webp','Kitchen rack',5),
+  ('welding','Bedroom Furniture','/image/portfolio/wardrobe-organizer.jpg','Multifunctional wardrobe organizer',1),
+  ('welding','Bedroom Furniture','/image/portfolio/bed-1.jpg','Bed',2),
+  ('welding','Bedroom Furniture','/image/portfolio/bed-2.jpg','Bed',3),
+  ('welding','Bedroom Furniture','/image/portfolio/bed-3.jpg','Bed',4),
+  ('welding','School Furniture','/image/portfolio/school-desk-1.png','School desk',1),
+  ('welding','School Furniture','/image/portfolio/school-desk-2.webp','School desk',2),
+  ('welding','School Furniture','/image/portfolio/school-desk-3.jpg','School desk',3),
+  ('welding','Market Equipment','/image/portfolio/market-1.jpg','Shelving unit',1),
+  ('welding','Market Equipment','/image/portfolio/market-2.jpg','Shelving unit',2),
+  ('welding','Market Equipment','/image/portfolio/market-3.jpg','Shelving unit with drawer and hooks',3),
+  ('manufacturing','Machines','/image/portfolio/chicken-plucker.jpg','Chicken processing machine — removes feathers from poultry after slaughter',1),
+  ('manufacturing','Machines','/image/portfolio/cassava-leaf-grinder.jpg','Cassava leaf grinder',2),
+  ('manufacturing','Machines','/image/portfolio/electric-stove.jpg','Electric stove with semi-furnace',3),
+  ('manufacturing','Machines','/image/portfolio/pig-feeder.jpg','Pig feeder — provides food to pigs efficiently and hygienically',4),
+  ('manufacturing','Machines','/image/portfolio/posho-mill.jpg','Posho mill — grinds maize into flour or meal',5),
+  ('manufacturing','In the Workshop','/image/manifa.jpg','Machine manufacturing at Imvunwa',1),
+  ('manufacturing','In the Workshop','/image/manufacturing.jpg','Machine manufacturing at Imvunwa',2),
+  ('repair','Machine Repair','/image/repaire.jpg','Machine repair',1),
+  ('repair','Machine Repair','/image/repairement.jpg','Machine repair',2),
+  ('painting','Painting','/image/painting.jpg','Painting work',1),
+  ('painting','Painting','/image/paint.jpg','Painting work',2),
+  ('electrical','Electrical Work','/image/electricity.jpg','Electrical installation',1),
+  ('plumbing','Plumbing Work','/image/plumb.jpg','Plumbing work',1),
+  ('plumbing','Plumbing Work','/image/plumbling.jpg','Plumbing work',2),
+  ('design','Designed Products','/image/portfolio/posho-mill.jpg','Posho mill — used for milling maize into maize meal',1),
+  ('design','Designed Products','/image/product1.jpg','Product design',2),
+  ('design','Designed Products','/image/product2.jpeg','Product design',3)
 ) as img(slug,sub,url,caption,ord)
   on c.slug = img.slug and sc.name = img.sub;
 

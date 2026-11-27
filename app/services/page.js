@@ -4,11 +4,8 @@ import Container from "../../components/ui/Container";
 import PageHero from "../../components/ui/PageHero";
 import SectionCta from "../../components/ui/SectionCta";
 import Eyebrow from "../../components/ui/Eyebrow";
-import { getServices } from "../../backend/data";
+import { SERVICES_DEFAULT as services } from "../../backend/defaults";
 
-/* Fully static: read the backend only on admin save (via /api/revalidate),
-   never on a timer. Falls back to built-in defaults on outage. */
-export const revalidate = false;
 
 /**
  * Presentation metadata (category tag + detail-page link) keyed by service
@@ -78,8 +75,7 @@ function ProcessStep({ number, title, text }) {
 }
 
 /* ── Page ─────────────────────────────────────────────────────── */
-export default async function ServicesPage() {
-  const services = await getServices();
+export default function ServicesPage() {
 
   return (
     <div className="overflow-hidden">

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ChevronIcon from "./ui/ChevronIcon";
+import { getServicePortfolio } from "../data/portfolioData";
 
 /* ── Data ────────────────────────────────────────────────────── */
 const MARQUEE_ITEMS = [
@@ -22,61 +23,21 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+/** Project sub-links come straight from the portfolio data so they never go stale. */
+const projectLinks = (id) =>
+  (getServicePortfolio(id)?.subs ?? []).map((s) => ({
+    label: s.name,
+    href: `/projects?cat=${id}&sub=${encodeURIComponent(s.name)}`,
+  }));
+
 const SERVICE_LINKS = [
-  {
-    name: "Manufacturing of Machines",
-    href: "/services/manufacturing",
-    subs: [
-      { label: "Industrial Machines",  href: "/projects?cat=manufacturing&sub=Industrial%20Machines" },
-      { label: "Product Fabrication",  href: "/projects?cat=manufacturing&sub=Product%20Fabrication" },
-    ],
-  },
-  {
-    name: "Machine Repairment",
-    href: "/services/repair",
-    subs: [
-      { label: "Heavy Equipment",  href: "/projects?cat=repair&sub=Heavy%20Equipment" },
-      { label: "Precision Repair", href: "/projects?cat=repair&sub=Precision%20Repair" },
-    ],
-  },
-  {
-    name: "Welding Services",
-    href: "/services/welding",
-    subs: [
-      { label: "Doors & Gates",      href: "/projects?cat=welding&sub=Doors%20%26%20Gates" },
-      { label: "Roofing Frames",     href: "/projects?cat=welding&sub=Roofing%20Frames" },
-      { label: "Structural Frames",  href: "/projects?cat=welding&sub=Structural%20Frames" },
-    ],
-  },
-  {
-    name: "Painting Services",
-    href: "/services/painting",
-    subs: [
-      { label: "Anti-Corrosion Coating", href: "/projects?cat=painting&sub=Anti-Corrosion%20Coating" },
-      { label: "Decorative Finishes",    href: "/projects?cat=painting&sub=Decorative%20Finishes" },
-    ],
-  },
-  {
-    name: "Electricity Installation and Repair",
-    href: "/services/electrical",
-    subs: [
-      { label: "Industrial Wiring", href: "/projects?cat=electrical&sub=Industrial%20Wiring" },
-    ],
-  },
-  {
-    name: "Plumbing Services",
-    href: "/services/plumbing",
-    subs: [
-      { label: "Industrial Piping", href: "/projects?cat=plumbing&sub=Industrial%20Piping" },
-    ],
-  },
-  {
-    name: "Product Design",
-    href: "/services/design",
-    subs: [
-      { label: "Design & Prototyping", href: "/projects?cat=design&sub=Design%20%26%20Prototyping" },
-    ],
-  },
+  { name: "Manufacturing of Machines",           href: "/services/manufacturing", subs: projectLinks("manufacturing") },
+  { name: "Machine Repairment",                  href: "/services/repair",        subs: projectLinks("repair") },
+  { name: "Welding Services",                    href: "/services/welding",       subs: projectLinks("welding") },
+  { name: "Painting Services",                   href: "/services/painting",      subs: projectLinks("painting") },
+  { name: "Electricity Installation and Repair", href: "/services/electrical",    subs: projectLinks("electrical") },
+  { name: "Plumbing Services",                   href: "/services/plumbing",      subs: projectLinks("plumbing") },
+  { name: "Product Design",                      href: "/services/design",        subs: projectLinks("design") },
 ];
 
 
